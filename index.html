@@ -1,1 +1,498 @@
-Website is working!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Carly & Tynan Wedding Dashboard</title>
+
+<style>
+:root{
+--green:#244842;
+--sage:#e6efe9;
+--paper:#f7f5f1;
+--white:#fff;
+--text:#24312d;
+--danger:#d64545;
+--shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Inter,Segoe UI,sans-serif;
+background:var(--paper);
+color:var(--text);
+}
+
+header{
+background:var(--green);
+color:white;
+padding:30px;
+}
+
+header h1{
+margin:0;
+font-size:2.5rem;
+}
+
+header p{
+margin-top:8px;
+opacity:.9;
+}
+
+nav{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:12px;
+background:white;
+position:sticky;
+top:0;
+box-shadow:var(--shadow);
+z-index:5;
+}
+
+nav button{
+border:none;
+background:#eef4f1;
+padding:10px 16px;
+border-radius:10px;
+cursor:pointer;
+white-space:nowrap;
+}
+
+nav button.active{
+background:var(--green);
+color:white;
+}
+
+.page{
+display:none;
+padding:24px;
+}
+
+.page.active{
+display:block;
+}
+
+.grid{
+display:grid;
+gap:18px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+padding:18px;
+border-radius:18px;
+box-shadow:var(--shadow);
+}
+
+.metric{
+font-size:2rem;
+font-weight:700;
+margin-bottom:6px;
+}
+
+.todo{
+padding:12px;
+background:#fff3f3;
+border-left:4px solid var(--danger);
+margin-bottom:8px;
+border-radius:8px;
+}
+
+.milestone{
+padding:12px;
+background:#f4f6f6;
+margin-bottom:8px;
+border-radius:8px;
+}
+
+.vendor{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #eee;
+}
+
+.quick{
+display:inline-block;
+padding:10px 14px;
+background:var(--green);
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin:4px;
+}
+
+.vision{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:18px;
+}
+
+.board{
+background:white;
+padding:16px;
+border-radius:16px;
+box-shadow:var(--shadow);
+}
+
+.photo{
+border:2px dashed #ccc;
+height:170px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:10px;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+textarea{
+width:100%;
+min-height:100px;
+padding:10px;
+}
+
+input[type=color]{
+width:100%;
+height:50px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Carly & Tynan</h1>
+<p>August 7, 2027 • Clearwater Resort & Casino</p>
+</header>
+
+<nav>
+<button class="tab active" data-page="overview">Overview</button>
+<button class="tab" data-page="budget">Budget</button>
+<button class="tab" data-page="tasks">Tasks</button>
+<button class="tab" data-page="venue">Venue</button>
+<button class="tab" data-page="flowers">Flowers</button>
+<button class="tab" data-page="vendors">Vendors</button>
+<button class="tab" data-page="vision">Vision Board</button>
+</nav>
+
+<section id="overview" class="page active">
+
+<div class="cards">
+
+<div class="card">
+<div class="metric" id="days"></div>
+<p>Days Until Wedding</p>
+</div>
+
+<div class="card">
+<div class="metric">$45k</div>
+<p>Tracked Budget</p>
+</div>
+
+<div class="card">
+<div class="metric">36</div>
+<p>Open Tasks</p>
+</div>
+
+<div class="card">
+<div class="metric">176</div>
+<p>Guests</p>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Immediate Priorities</h2>
+
+<div class="todo">Book DJ</div>
+<div class="todo">Finalize Registry</div>
+<div class="todo">Groomsman Gifts</div>
+
+</div>
+
+<br>
+
+<div class="card">
+<h2>Upcoming Milestones</h2>
+
+<div class="milestone">
+Dec 7 • Book & Pick Florals
+</div>
+
+<div class="milestone">
+Feb 7 • Reception Dress
+</div>
+
+<div class="milestone">
+Feb 7 • Hair & Makeup
+</div>
+
+<div class="milestone">
+Feb 27 • Floral Payment Plan
+</div>
+
+</div>
+
+<br>
+
+<div class="card">
+<h2>Quick Links</h2>
+
+<a class="quick" target="_blank"
+href="https://www.customers.poppyflowers.com/landing#how-it-comes-together">
+Poppy Portal
+</a>
+
+</div>
+
+</section>
+
+<section id="budget" class="page">
+
+<div class="cards">
+
+<div class="card">
+<h3>Venue</h3>
+<p>Estimate: $37,552.79</p>
+<p>Deposit: $1,500.00</p>
+<p>Remaining: $36,052.79</p>
+</div>
+
+<div class="card">
+<h3>Flowers</h3>
+<p>Estimate: $3,000.00</p>
+<p>Deposit Paid: $271.91</p>
+<p>Remaining: $2,728.09</p>
+</div>
+
+<div class="card">
+<h3>Total Tracked</h3>
+<p>$45,288.12</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="tasks" class="page">
+
+<div class="card">
+
+<h2>Current Focus</h2>
+
+<ul>
+<li>Book DJ</li>
+<li>Book Hair & Makeup</li>
+<li>Book Photobooth</li>
+<li>Book Day Of Planner</li>
+<li>Choose Floral Payment Plan</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="venue" class="page">
+
+<div class="card">
+
+<h2>Clearwater Resort & Casino</h2>
+
+<p><strong>Coordinator:</strong> Rebecca Day-Friers</p>
+
+<p><strong>Hotel Cutoff:</strong> July 7, 2027</p>
+
+<p><strong>Guest Count Due:</strong> July 30, 2027</p>
+
+<p><strong>Prepayment Due:</strong> August 3, 2027</p>
+
+</div>
+
+</section>
+
+<section id="flowers" class="page">
+
+<div class="card">
+
+<h2>Poppy Flowers</h2>
+
+<p>Estimate: $3,000</p>
+
+<p>Deposit Paid: $271.91</p>
+
+<p>Balance: $2,728.09</p>
+
+<a target="_blank"
+class="quick"
+href="https://www.customers.poppyflowers.com/landing#how-it-comes-together">
+
+Open Floral Portal
+
+</a>
+
+</div>
+
+</section>
+
+<section id="vendors" class="page">
+
+<div class="card">
+
+<div class="vendor">
+<div>Venue</div>
+<div>✅ Booked</div>
+</div>
+
+<div class="vendor">
+<div>Photography</div>
+<div>✅ Booked</div>
+</div>
+
+<div class="vendor">
+<div>Officiant</div>
+<div>✅ Booked</div>
+</div>
+
+<div class="vendor">
+<div>Florals</div>
+<div>🟡 Active</div>
+</div>
+
+<div class="vendor">
+<div>DJ</div>
+<div>🔴 Needed</div>
+</div>
+
+<div class="vendor">
+<div>Hair + Makeup</div>
+<div>🔴 Needed</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="vision" class="page">
+
+<div class="vision">
+
+<div class="board">
+<h3>Venue</h3>
+<div class="photo" id="venuePhoto">Upload Venue Photo</div>
+<input type="file" data-upload="venuePhoto">
+<textarea placeholder="Venue ideas"></textarea>
+</div>
+
+<div class="board">
+<h3>Florals</h3>
+<div class="photo" id="floralPhoto">Upload Floral Photo</div>
+<input type="file" data-upload="floralPhoto">
+<textarea placeholder="Floral ideas"></textarea>
+</div>
+
+<div class="board">
+<h3>Decor</h3>
+<div class="photo" id="decorPhoto">Upload Decor Photo</div>
+<input type="file" data-upload="decorPhoto">
+<textarea placeholder="Decor ideas"></textarea>
+</div>
+
+<div class="board">
+<h3>Bridesmaids</h3>
+<input type="color" value="#b5c2a7">
+<textarea placeholder="Dress color notes"></textarea>
+</div>
+
+<div class="board">
+<h3>Groomsmen</h3>
+<input type="color" value="#3e5248">
+<textarea placeholder="Suit color notes"></textarea>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const wedding = new Date("2027-08-07");
+const today = new Date();
+
+const days =
+Math.ceil(
+(wedding-today)/(1000*60*60*24)
+);
+
+document.getElementById("days").textContent =
+days;
+
+document.querySelectorAll(".tab")
+.forEach(btn=>{
+
+btn.onclick=()=>{
+
+document.querySelectorAll(".tab")
+.forEach(t=>t.classList.remove("active"));
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+btn.classList.add("active");
+
+document
+.getElementById(btn.dataset.page)
+.classList.add("active");
+
+};
+
+});
+
+document
+.querySelectorAll("input[type=file]")
+.forEach(input=>{
+
+input.addEventListener("change",e=>{
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(){
+
+document.getElementById(
+input.dataset.upload
+).innerHTML =
+`<img src="${reader.result}">`;
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
